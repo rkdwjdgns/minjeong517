@@ -1,16 +1,12 @@
-## Hi there 👋
+<p align='center'>
+  <img src="https://capsule-render.vercel.app/api?type=waving&text=Hello,+I'm+Minjeong+Kim&fontSize=40&height=180&color=808000&fontColor=FDF5E6&animation=fadeIn" />
+</p>
 
-<!--
-**minjeong517/minjeong517** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<div align="center">
+  <p>📧 Contact</p>
+  <!-- gmail -->
+  <img src="http://img.shields.io/badge/mineun0517@yu.ac.kr-EA4335?style=flat-square&logo=gmail&logoColor=white"/>
+  <!-- Tistory -->
+  <a href="https://mineun0517.tistory.com/"><img src="http://img.shields.io/badge/Mineun0517 Blog-000000?style=flat-square&logo=tistory&logoColor=white"/>
+</div> 
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
