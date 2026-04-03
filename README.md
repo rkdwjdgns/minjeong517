@@ -1,12 +1,32 @@
-<p align='center'>
-  <img src="https://capsule-render.vercel.app/api?type=waving&text=Hello,+I'm+Minjeong+Kim&fontSize=40&height=180&color=808000&fontColor=FDF5E6&animation=fadeIn" />
-</p>
+## Hello, I'm Minjeong Kim 👋
 
-<div align="center">
-  <p>📧 Contact</p>
+</br>
+
+## 🏆 Activity 
+- 🦁 멋쟁이사자처럼 대학 13기 FE (2025. 03. ~ 2025. 12.) 
+
+</br>
+
+## 🛠 Tech Stack
+### 🔤 Languages
+![Python](http://img.shields.io/badge/Python-3776AB?style=flat-sqare&logo=python&logoColor=white)
+![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=white)
+
+### 💻 Front-end
+![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=React&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+
+### 🔧 Tools
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+
+</br>
+
+## 📧 Contact
+<p>
   <!-- gmail -->
   <img src="http://img.shields.io/badge/mineun0517@yu.ac.kr-EA4335?style=flat-square&logo=gmail&logoColor=white"/>
   <!-- Tistory -->
   <a href="https://mineun0517.tistory.com/"><img src="http://img.shields.io/badge/Mineun0517 Blog-000000?style=flat-square&logo=tistory&logoColor=white"/>
-</div> 
-
+</p>
