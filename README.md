@@ -1,4 +1,11 @@
-## Hello, I'm Minjeong Kim 👋
+## Minjeong's GitHub 🐹
+> *사용자에게 더 나은 경험을 제공하는 서비스를 만들고 싶은 개발자 김민정입니다.*
+
+</br>
+
+## 👩‍💻 About Me
+- 🎓 **University:** 영남대학교 컴퓨터공학전공 2학년 재학 중
+- 🎯 **Interest**: Web
 
 </br>
 
