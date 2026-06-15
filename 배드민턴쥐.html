@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>광기의 쥐마왕 배드민턴 대결</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #0d0e15;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: #fff;
+        }
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff007f;
+            text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+            animation: pulse 1s infinite alternate;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.03); }
+        }
+        .score-board {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 30px;
+            border-radius: 50px;
+            border: 2px solid #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+        #game-container {
+            position: relative;
+            width: 800px;
+            height: 450px;
+            background: linear-gradient(180deg, #1a1c2e 0%, #0b0c16 100%);
+            border: 4px solid #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        /* 배드민턴 코트 라인 */
+        .court-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: #39ff14;
+            box-shadow: 0 0 10px #39ff14;
+        }
+        .net {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 120px;
+            background: repeating-linear-gradient(
+                0deg,
+                #eee,
+                #eee 4px,
+                #444 4px,
+                #444 8px
+            );
+            border-top: 4px solid #fff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        /* 캐릭터 (쥐) 공통 스타일 */
+        .rat {
+            position: absolute;
+            bottom: 15px;
+            width: 70px;
+            height: 70px;
+            transition: transform 0.05s ease;
+        }
+        .rat-left { left: 100px; }
+        .rat-right { right: 100px; transform: scaleX(-1); }
+        
+        /* 이모지 캐릭터 렌더링 */
+        .rat::before {
+            content: '🐀';
+            font-size: 65px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        /* 라켓 */
+        .racket {
+            position: absolute;
+            font-size: 40px;
+            bottom: 25px;
+            origin: bottom center;
+            transition: transform 0.05s;
+        }
+        .rat-left .racket {
+            right: -25px;
+            transform: rotate(-20deg);
+        }
+        .rat-right .racket {
+            right: -25px;
+            transform: rotate(-20deg); /* scaleX로 이미 뒤집힘 */
+        }
+        /* 애니메이션 효과 클래스 */
+        .swing-left { animation: swingLeftAnim 0.1s ease-in-out; }
+        .swing-right { animation: swingRightAnim 0.1s ease-in-out; }
+        
+        @keyframes swingLeftAnim {
+            0% { transform: rotate(-20deg); }
+            50% { transform: rotate(60deg) translateX(10px); }
+            100% { transform: rotate(-20deg); }
+        }
+        @keyframes swingRightAnim {
+            0% { transform: rotate(-20deg); }
+            50% { transform: rotate(60deg) translateX(10px); }
+            100% { transform: rotate(-20deg); }
+        }
+
+        /* 셔틀콕 */
+        #shuttlecock {
+            position: absolute;
+            font-size: 30px;
+            width: 30px;
+            height: 30px;
+            left: 400px;
+            bottom: 300px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10;
+            filter: drop-shadow(0 0 8px #ff007f);
+        }
+        /* 이펙트 스파크 */
+        .spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffec00;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px #ffec00;
+            animation: explode 0.4s ease-out forwards;
+        }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--mx), var(--my)) scale(0); opacity: 0; }
+        }
+        .instructions {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>정신나간 쥐들의 랠리 ⚡</h1>
+    <div class="score-board">RALLY: <span id="rally-count">0</span></div>
+
+    <div id="game-container">
+        <div class="court-line"></div>
+        <div class="net"></div>
+        
+        <!-- 왼쪽 쥐 -->
+        <div class="rat rat-left" id="rat-left">
+            <div class="racket" id="racket-left">🏸</div>
+        </div>
+        
+        <!-- 오른쪽 쥐 -->
+        <div class="rat rat-right" id="rat-right">
+            <div class="racket" id="racket-right">🏸</div>
+        </div>
+
+        <!-- 셔틀콕 (이모지 활용) -->
+        <div id="shuttlecock">🏸</div>
+    </div>
+
+    <div class="instructions">클릭하면 정신나간 스매시 버스트가 발동합니다!</div>
+
+    <script>
+        const container = document.getElementById('game-container');
+        const ball = document.getElementById('shuttlecock');
+        const ratLeft = document.getElementById('rat-left');
+        const ratRight = document.getElementById('rat-right');
+        const racketLeft = document.getElementById('racket-left');
+        const racketRight = document.getElementById('racket-right');
+        const rallyScore = document.getElementById('rally-count');
+
+        // 게임 물리 변수 (정신나간 속도 설정을 위해 기본 속도를 높게 잡음)
+        let ballX = 400;
+        let ballY = 250;
+        let speedX = 12; 
+        let speedY = -5;
+        let gravity = 0.45;
+        let rally = 0;
+
+        // 쥐들의 기본 AI 이동 속도
+        let ratLeftX = 100;
+        let ratRightX = 630; // 800 - 100 - 70
+
+        function update() {
+            // 1. 공 물리엔진 적용
+            speedY += gravity;
+            ballX += speedX;
+            ballY += speedY;
+
+            // 천장 및 벽 바운스 방지 및 강제 랠리 전환을 위한 보정
+            if (ballY < 30) { ballY = 30; speedY = -speedY * 0.8; }
+            
+            // 바닥에 닿았을 때 (초고속 리바운드로 게임이 끊기지 않게 처리)
+            if (ballY > 400) {
+                ballY = 400;
+                speedY = -Math.abs(speedY) * 0.9 - 5;
+                // 바닥 치면 강제로 반대편으로 튕김 (정신나간 컨셉)
+                speedX = speedX > 0 ? -12 : 12;
+                createSparks(ballX, ballY, '#39ff14');
+            }
+
+            // 2. 광기 서린 초고속 AI 쥐들의 무빙 (공의 위치를 즉시 추적)
+            let targetLeft = ballX - 35;
+            if(targetLeft > 330) targetLeft = 330; // 네트 못넘어가게
+            if(targetLeft < 20) targetLeft = 20;
+            ratLeftX += (targetLeft - ratLeftX) * 0.45; // 무지막지하게 빠른 반응속도
+            ratLeft.style.left = ratLeftX + 'px';
+
+            let targetRight = ballX - 35;
+            if(targetRight < 420) targetRight = 420; // 네트 못넘어가게
+            if(targetRight > 710) targetRight = 710;
+            ratRightX += (targetRight - ratRightX) * 0.45;
+            ratRight.style.left = ratRightX + 'px';
+
+            // 쥐가 공의 아래쪽으로 점프하는 듯한 시각 효과
+            if(ballY < 200 && Math.abs(ballX - (ratLeftX + 35)) < 100) {
+                ratLeft.style.transform = `translateY(${(ballY - 200) * 0.3}px)`;
+            } else { ratLeft.style.transform = `translateY(0px)`; }
+
+            if(ballY < 200 && Math.abs(ballX - (ratRightX + 35)) < 100) {
+                ratRight.style.transform = `scaleX(-1) translateY(${(ballY - 200) * 0.3}px)`;
+            } else { ratRight.style.transform = `scaleX(-1) translateY(0px)`; }
+
+
+            // 3. 충돌 감지 (라켓 히트)
+            // 왼쪽 쥐 히트
+            if (speedX < 0 && ballX > ratLeftX && ballX < ratLeftX + 80 && ballY > 150 && ballY < 420) {
+                let hitPower = Math.random() * 8 + 15; // 정신나간 랜덤 파워
+                speedX = hitPower;
+                speedY = -(Math.random() * 12 + 8);
+                racketLeft.classList.add('swing-left');
+                setTimeout(() => racketLeft.classList.remove('swing-left'), 100);
+                
+                rally++;
+                rallyScore.innerText = rally;
+                createSparks(ballX, ballY, '#ff007f');
+                crazyShitEffect();
+            }
+
+            // 오른쪽 쥐 히트
+            if (speedX > 0 && ballX > ratRightX - 10 && ballX < ratRightX + 70 && ballY > 150 && ballY < 420) {
+                let hitPower = Math.random() * 8 + 15;
+                speedX = -hitPower;
+                speedY = -(Math.random() * 12 + 8);
+                racketRight.classList.add('swing-right');
+                setTimeout(() => racketRight.classList.remove('swing-right'), 100);
+
+                rally++;
+                rallyScore.innerText = rally;
+                createSparks(ballX, ballY, '#00f0ff');
+                crazyShitEffect();
+            }
+
+            // 화면 밖으로 나가버리면 강제 리턴 (랠리가 절대 안 끊김)
+            if (ballX < 0) { ballX = 50; speedX = Math.abs(speedX); }
+            if (ballX > 800) { ballX = 750; speedX = -Math.abs(speedX); }
+
+            // 4. 공 오브젝트 위치 갱신 및 회전 애니메이션 효과
+            ball.style.left = ballX + 'px';
+            ball.style.top = ballY + 'px';
+            ball.style.transform = `translate(-50%, -50%) rotate(${ballX * 2}deg)`;
+
+            requestAnimationFrame(update);
+        }
+
+        // 스파크 파티클 효과 함수
+        function createSparks(x, y, color) {
+            for (let i = 0; i < 15; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('spark');
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.background = color;
+                spark.style.boxShadow = `0 0 8px ${color}`;
+                
+                const mx = (Math.random() - 0.5) * 200 + 'px';
+                const my = (Math.random() - 0.5) * 200 + 'px';
+                spark.style.setProperty('--mx', mx);
+                spark.style.setProperty('--my', my);
+                
+                container.appendChild(spark);
+                setTimeout(() => spark.remove(), 400);
+            }
+        }
+
+        // 정신나간 연출을 위한 화면 흔들림 효과
+        function crazyShitEffect() {
+            if(rally % 3 === 0) {
+                container.style.transform = `translate(${(Math.random()-0.5)*15}px, ${(Math.random()-0.5)*15}px) scale(1.02)`;
+                document.body.style.backgroundColor = '#1a0515';
+                setTimeout(() => {
+                    container.style.transform = 'none';
+                    document.body.style.backgroundColor = '#0d0e15';
+                }, 80);
+            }
+        }
+
+        // 사용자가 클릭 시 초광속 스매시 서포트
+        container.addEventListener('click', () => {
+            speedX = speedX > 0 ? speedX + 10 : speedX - 10;
+            speedY = speedY - 5;
+            createSparks(ballX, ballY, '#ffffff');
+        });
+
+        // 애니메이션 시작
+        update();
+    </script>
+</body>
+</html>
